@@ -1,0 +1,8 @@
+model,pipeline,features,preprocessing,f1,sensitivity,precision,specificity,interpretation
+Random Forest,CL-C,Lyapunov+Combined,filter_notch,0.974,0.959,0.990,1.000,exploratory_label_assisted_LLE
+Random Forest,CL-B,Wavelet+Lyapunov,filter_notch_asr_wav_norm,0.974,0.956,0.992,1.000,exploratory_label_assisted_LLE
+XGBoost,CL-B,FFT+Lyapunov,filter_notch_win_wav_norm,0.972,0.951,0.995,1.000,exploratory_label_assisted_LLE
+SVM,CL-C,FFT+Lyapunov,filter_notch_asr_wav_norm,0.963,0.934,0.994,1.000,exploratory_label_assisted_LLE
+1D U-Net,DL-A,,filter_notch,0.846,0.827,0.867,0.9996,within_patient_temporal_with_partition_limitations
+CNN + Transformer,DL-A,,filter_notch_ica,0.846,0.811,0.885,0.9997,within_patient_temporal_with_partition_limitations
+SE-ResNet + Transformer,DL-A,,filter_notch_asr_wav_norm,0.823,0.839,0.808,0.9994,within_patient_temporal_with_partition_limitations

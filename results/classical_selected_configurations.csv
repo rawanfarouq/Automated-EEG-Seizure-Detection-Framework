@@ -1,0 +1,19 @@
+model,test_cohort,pipeline,features,preprocessing,f1,sensitivity,precision,detected_seizure_files,total_seizure_files,interpretation
+XGBoost,chb03+chb12,CL-A,Lyapunov+FFT,filter_notch_asr_wav_norm,0.950,0.915,0.988,20,20,exploratory_label_assisted_LLE
+XGBoost,chb03+chb12,CL-B,FFT+Lyapunov,filter_notch_asr_wav_norm,0.933,0.874,1.000,20,20,exploratory_label_assisted_LLE
+XGBoost,chb03+chb12,CL-C,FFT+Lyapunov,filter_notch_asr_wav_norm,0.926,0.871,0.987,20,20,exploratory_label_assisted_LLE
+XGBoost,10-patient rotation,CL-A,Lyapunov+FFT,filter_notch_ica_wav_norm,0.960,0.949,0.973,44,44,exploratory_label_assisted_LLE
+XGBoost,10-patient rotation,CL-B,FFT+Lyapunov,filter_notch_asr_wav_norm,0.954,0.950,0.957,44,44,exploratory_label_assisted_LLE
+XGBoost,10-patient rotation,CL-C,FFT+Lyapunov,filter_notch_ica_wav_norm,0.961,0.939,0.983,44,44,exploratory_label_assisted_LLE
+Random Forest,chb03+chb12,CL-A,Lyapunov+FFT,filter_notch_asr_wav_norm,0.946,0.899,0.999,20,20,exploratory_label_assisted_LLE
+Random Forest,chb03+chb12,CL-B,Wavelet+Lyapunov,filter_notch_asr_wav_norm,0.948,0.901,1.000,20,20,exploratory_label_assisted_LLE
+Random Forest,chb03+chb12,CL-C,Lyapunov+Combined,ica_only,0.958,0.929,0.988,20,20,exploratory_label_assisted_LLE
+Random Forest,10-patient rotation,CL-A,Lyapunov+FFT,filter_notch_asr_wav_norm,0.968,0.956,0.980,44,44,exploratory_label_assisted_LLE
+Random Forest,10-patient rotation,CL-B,FFT+Lyapunov,filter_notch_asr_wav_norm,0.962,0.962,0.962,44,44,exploratory_label_assisted_LLE
+Random Forest,10-patient rotation,CL-C,FFT+Lyapunov,f.n._ica_adapt...,0.964,0.979,0.949,44,44,exploratory_label_assisted_LLE
+SVM,chb03+chb12,CL-A,Lyapunov+FFT,filter_notch_asr_wav_norm,0.948,0.907,0.992,20,20,exploratory_label_assisted_LLE
+SVM,chb03+chb12,CL-B,Lyapunov+Combined,filter_notch_asr_wav_norm,0.685,0.618,0.767,,,exploratory_label_assisted_LLE
+SVM,chb03+chb12,CL-C,Lyapunov+Combined,ica_only,0.916,0.848,0.996,20,20,exploratory_label_assisted_LLE
+SVM,10-patient rotation,CL-A,Lyapunov+FFT,filter_notch_asr_wav_norm,0.936,0.945,0.928,44,44,exploratory_label_assisted_LLE
+SVM,10-patient rotation,CL-B,Wavelet+Lyapunov,f.n._ica_adapt...,0.892,0.862,0.925,41,44,exploratory_label_assisted_LLE
+SVM,10-patient rotation,CL-C,FFT+Lyapunov,filter_notch_ica,0.953,0.956,0.951,44,44,exploratory_label_assisted_LLE

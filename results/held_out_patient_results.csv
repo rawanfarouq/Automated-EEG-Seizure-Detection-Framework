@@ -1,0 +1,5 @@
+model,test_cohort,pipeline,features,preprocessing,f1,sensitivity,precision,detected_seizure_files,total_seizure_files,interpretation
+Random Forest,10-patient rotation,CL-A,Lyapunov+FFT,filter_notch_asr_wav_norm,0.968,0.956,0.980,44,44,exploratory_label_assisted_LLE
+Random Forest,chb03+chb12,CL-C,Lyapunov+Combined,ica_only,0.958,0.929,0.988,20,20,exploratory_label_assisted_LLE
+XGBoost,chb03+chb12,CL-A,Lyapunov+FFT,filter_notch_asr_wav_norm,0.950,0.915,0.988,20,20,exploratory_label_assisted_LLE
+SVM,chb03+chb12,CL-A,Lyapunov+FFT,filter_notch_asr_wav_norm,0.948,0.907,0.992,20,20,exploratory_label_assisted_LLE

@@ -1,0 +1,27 @@
+# Reproducibility and review notes
+
+## Archive scope
+
+The archive retains five preparation scripts and 49 notebooks from the supplied project. The earlier packaging pass preserved notebook cell sources, removed saved outputs and execution counts, and normalised selected metadata/cell IDs. Preparation scripts received path/import portability edits and a duplicated `.py` suffix fix. No model or training logic has been altered in this documentation revision. The notebooks retain historical Google Colab settings; the revised thesis is the source of the methodological description below, not proof that every supplied notebook matches the final experiment version.
+
+## Methodological limitations confirmed in the examiner-revised thesis
+
+- **Label-dependent LLE construction (§3.6.1):** the executed extractor consults ground-truth labels when deciding which windows receive LLE computation and, where sample labels exist, which two-second subsection to use. Non-selected negative windows retain zero LLE features. This is target leakage during feature construction even when classifier fitting and threshold selection exclude test patients. All LLE-dependent and combined-feature results are exploratory and optimistic for deployment on unlabelled recordings; the 0.968 and 0.974 values must be read in that context. Some loaders also evaluate a restricted non-seizure background. Uniform label-blind feature construction, selection on training/validation cases and a locked test cohort are needed for confirmation.
+- **Classical configuration selection (§3.10.3):** many configurations were compared on held-out results. The selected highest observed configuration is not a one-shot external test estimate. Validation pairs are seeded and may repeat, rather than a conventional non-overlapping five-fold validation scheme.
+- **Temporal partition and standardisation (§§3.3.2, 3.8.2, 6.2.2):** shuffled earlier-window KFold can separate overlapping neighbours; there is no temporal guard interval and a single seizure can straddle partitions. Complete-record normalisation and complete-file deep-loader standardisation include later-portion statistics. The later hold-out is neither guaranteed raw-sample-disjoint nor event-disjoint.
+- **Specialist routing (§§3.10.4, 6.2.3):** the revised thesis describes earlier validation-based selection and frozen terminal routes, with F1 ≤ 0.60 triggering progression. The historical supplied notebooks have not been independently rerun or exhaustively audited against this final procedure. Specialist routes may use different later windows from the main route and require labelled calibration; route-specific results are not necessarily head-to-head comparisons.
+- **Channel alignment:** deep-learning input dimensions are positionally truncated or zero-padded, not channel-name aligned. Verify montage and feature compatibility.
+- **Augmentation:** both deep branches use online MixUp. The signal augmentation generator writes archives across records; the training loaders must restrict their use to the training partition. Verify this before attempting reproduction.
+- **Event evaluation (§6.2.4):** final results are window- and patient-level; an attempted event conversion (F1 approximately 0.23) was not retained. Event sensitivity, event precision, false alarms/hour and latency are unavailable. Detected seizure-containing files are not detected seizure events.
+- **Cohort/statistics (§6.2):** only CHB-MIT chb01–chb12; no external validation, repeated-seed uncertainty, confidence intervals or formal paired significance tests. The cumulative intermediate footprint was approximately 8 TB and the deep grid was reduced. Common-split scores do not establish general superiority.
+- **Deployment:** NeuroLab is a separate EPOC+ 14-channel, six-class activity/artifact proof of concept, not live seizure validation.
+
+## Source-package limitations
+
+The supplied code archive does not include a standalone feature-space augmentation generator, raw data, historical intermediate arrays, checkpoints, or a pinned environment. A dedicated set of common-split classical reproduction notebooks corresponding to revised Appendices E.1/F was not identified in the earlier code review. Some full-training notebooks need earlier development outputs. The revised thesis corrects the former LLE embedding and ICA threshold descriptions (m=6 and 0.80, matching those settings in the supplied scripts). The historical notebooks may still have differences from the examiner-revised protocol; compare their actual execution settings rather than treating documentation as implementation verification.
+
+## Release and validation
+
+The full thesis is not bundled and no open-source licence is assigned; verify publication and third-party figure rights before public release. Do not publish data, secrets, checkpoints or personal records. For a reproducible benchmark, restore missing stages, pin dependencies, document exact partitions and configuration manifests, verify split and augmentation integrity, rerun label-blind evaluation and reproduce tables from predictions.
+
+The earlier packaging pass syntax-checked five scripts, validated 49 notebook schemas and tested sliding windows on synthetic data. This revision changes only documentation, figures and results metadata; full CHB-MIT training has not been rerun. Reported scores were transcribed from the revised thesis, not independently reproduced.

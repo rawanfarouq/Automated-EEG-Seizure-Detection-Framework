@@ -1,0 +1,15 @@
+# Import-derived dependencies; original version lock was not supplied.
+numpy
+scipy
+pandas
+matplotlib
+seaborn
+mne
+mne-icalabel
+torch
+PyWavelets
+scikit-learn
+xgboost
+imageio
+jupyterlab
+ipykernel

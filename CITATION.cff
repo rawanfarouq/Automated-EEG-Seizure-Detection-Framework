@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this research framework, please cite the original Master's thesis."
+title: "Implementation of Biomedical Signal Analysis Framework: EEG Signal Analysis Support for Automated Seizure Detection"
+authors:
+  - given-names: Rawan Mohamed Farouk
+    family-names: Sayed Ahmad
+    affiliation: German International University in Berlin
